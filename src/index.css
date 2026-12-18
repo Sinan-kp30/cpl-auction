@@ -67,11 +67,11 @@ body {
   /* ---------- surfaces ---------- */
   .panel { @apply rounded-2xl border border-white/[0.08] shadow-card; background: rgba(26,26,26,0.88); }
   .panel-card { @apply rounded-2xl border border-white/[0.08] shadow-card; background: rgba(32,32,32,0.92); }
-  .label { @apply text-[11px] font-bold uppercase tracking-[0.14em] text-muted; }
+  .label { @apply text-[11px] font-medium uppercase tracking-[0.14em] text-muted; }
 
   /* ---------- buttons ---------- */
   .btn {
-    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold
       transition duration-150 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-35;
   }
   .btn-gold { @apply btn text-white shadow-[0_8px_24px_-10px_rgba(59,130,246,0.7)] hover:brightness-110; background: linear-gradient(135deg,#2563EB,#3B82F6); }
@@ -83,13 +83,13 @@ body {
 
   /* ---------- form controls ---------- */
   .input {
-    @apply w-full rounded-xl border border-white/10 bg-bg/70 px-3.5 py-2.5 text-sm font-semibold text-white outline-none
+    @apply w-full rounded-xl border border-white/10 bg-bg/70 px-3.5 py-2.5 text-sm font-normal text-white outline-none
       transition placeholder:font-medium placeholder:text-muted/60 focus:border-gold/70 focus:ring-2 focus:ring-gold/20;
   }
   select.input { @apply appearance-none pr-9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239AA8BA' stroke-width='2.5' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
 
   /* ---------- chips ---------- */
-  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider; }
   .chip-available { @apply chip bg-royal/15 text-[#7DB0FF]; }
   .chip-live { @apply chip bg-gold/15 text-gold; }
   .chip-sold { @apply chip bg-sold/15 text-sold; }
@@ -144,15 +144,15 @@ body {
 .pc-fwd { --pc-photo-shade: #21131C; }
 .pc-pos {
   position: absolute; top: 9cqw; left: 11cqw; z-index: 2;
-  background: var(--pc-accent); color: #FFFFFF; font-weight: 700; font-size: 8.4cqw; line-height: 1;
+  background: var(--pc-accent); color: #FFFFFF; font-weight: 500; font-size: 8.4cqw; line-height: 1;
   padding: 2.2cqw 3.6cqw; border-radius: 2.4cqw; letter-spacing: 0.04em;
 }
 .pc-info { position: absolute; left: 0; right: 0; bottom: 17cqw; text-align: center; z-index: 2; padding: 0 6cqw; }
-.pc-name { font-weight: 700; font-size: 9.2cqw; line-height: 1.05; letter-spacing: 0.01em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-name { font-weight: 600; font-size: 9.2cqw; line-height: 1.05; letter-spacing: 0.01em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pc-line { height: 0.55cqw; width: 34cqw; margin: 2.6cqw auto; background: linear-gradient(90deg, transparent, var(--pc-accent-soft), transparent); }
-.pc-price-label { font-weight: 700; font-size: 3.6cqw; letter-spacing: 0.22em; color: rgba(255,255,255,0.60); text-transform: uppercase; }
+.pc-price-label { font-weight: 500; font-size: 3.6cqw; letter-spacing: 0.22em; color: rgba(255,255,255,0.60); text-transform: uppercase; }
 .pc-price { font-weight: 700; font-size: 8cqw; line-height: 1.1; color: var(--pc-accent-soft); }
-.pc-mark { position: absolute; left: 0; right: 0; bottom: 5.5cqw; text-align: center; font-weight: 700; font-size: 4.2cqw; letter-spacing: 0.4em; color: color-mix(in srgb, var(--pc-accent-soft) 55%, transparent); padding-left: 0.4em; }
+.pc-mark { position: absolute; left: 0; right: 0; bottom: 5.5cqw; text-align: center; font-weight: 500; font-size: 4.2cqw; letter-spacing: 0.4em; color: color-mix(in srgb, var(--pc-accent-soft) 55%, transparent); padding-left: 0.4em; }
 
 /* gentle shimmer used on SOLD / bidding highlights */
 @keyframes sheen { from { transform: translateX(-120%); } to { transform: translateX(220%); } }

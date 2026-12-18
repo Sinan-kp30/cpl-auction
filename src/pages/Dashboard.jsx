@@ -50,7 +50,7 @@ export default function Dashboard() {
           <div className="relative flex items-center justify-between gap-6">
             <div>
               <div className="label text-gold">Auction control</div>
-              <h2 className="mt-2 text-2xl font-bold tracking-tight">{inProgress ? 'Auction in progress' : 'Ready when you are'}</h2>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight">{inProgress ? 'Auction in progress' : 'Ready when you are'}</h2>
               <p className="mt-1.5 max-w-md text-sm text-muted">
                 {inProgress ? 'A player is on the block. Jump back into the live console.' : `${totals.pending} players waiting. Open the console, pick a player and start bidding.`}
               </p>
@@ -60,7 +60,7 @@ export default function Dashboard() {
             </button>
           </div>
           <div className="relative mt-6">
-            <div className="mb-2 flex justify-between text-xs font-bold text-muted">
+            <div className="mb-2 flex justify-between text-xs font-medium text-muted">
               <span>{totals.sold + totals.unsold} of {totals.total} players auctioned</span>
               <span>{money(spent)} spent</span>
             </div>
@@ -72,13 +72,13 @@ export default function Dashboard() {
 
         {/* recent activity */}
         <div className="panel row-span-2 p-5">
-          <h3 className="mb-1 text-sm font-bold">Recent auction activity</h3>
+          <h3 className="mb-1 text-sm font-semibold">Recent auction activity</h3>
           <ActivityList history={state.auction.history} limit={9} />
         </div>
 
         {/* teams */}
         <div>
-          <h3 className="mb-3 text-sm font-bold">Teams</h3>
+          <h3 className="mb-3 text-sm font-semibold">Teams</h3>
           <div className="grid grid-cols-3 gap-4">
             {state.teams.map((t) => {
               const s = stats[t.id];
@@ -88,8 +88,8 @@ export default function Dashboard() {
                   <div className="flex items-center gap-3">
                     <TeamLogo team={t} className="h-11 w-11" />
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-bold">{t.name}</div>
-                      <div className="text-xs font-semibold text-muted">{s.count}/{s.maxSquad} players</div>
+                      <div className="truncate text-sm font-semibold">{t.name}</div>
+                      <div className="text-xs font-medium text-muted">{s.count}/{s.maxSquad} players</div>
                     </div>
                   </div>
                   <div className="mt-4 flex items-end justify-between">
@@ -97,7 +97,7 @@ export default function Dashboard() {
                       <div className="label">Remaining</div>
                       <div className="mt-0.5 text-lg font-bold text-gold">{money(s.remaining)}</div>
                     </div>
-                    <div className="text-right text-xs font-semibold text-muted">of {money(s.budget)}</div>
+                    <div className="text-right text-xs font-medium text-muted">of {money(s.budget)}</div>
                   </div>
                   <div className="mt-2.5 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
                     <div className="h-full rounded-full bg-royal transition-all" style={{ width: `${Math.min(100, used)}%` }} />

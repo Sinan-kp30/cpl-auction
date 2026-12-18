@@ -22,7 +22,7 @@ export function TimerRing({ seconds, fraction, active, size = '7rem', stroke = 7
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className={`font-bold leading-none ${urgent ? 'live-dot text-unsold' : 'text-white'}`} style={{ fontSize: `calc(${size} * 0.38)` }}>{seconds}</span>
-        {label && <span className="mt-[2%] font-bold uppercase tracking-[0.2em] text-muted" style={{ fontSize: `calc(${size} * 0.1)` }}>sec</span>}
+        {label && <span className="mt-[2%] font-medium uppercase tracking-[0.2em] text-muted" style={{ fontSize: `calc(${size} * 0.1)` }}>sec</span>}
       </div>
     </div>
   );

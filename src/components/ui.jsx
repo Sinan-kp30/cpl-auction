@@ -35,7 +35,7 @@ export function Toaster() {
             initial={{ opacity: 0, y: 16, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 8 }}
-            className={`pointer-events-auto flex max-w-[34rem] items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-semibold shadow-card backdrop-blur ${
+            className={`pointer-events-auto flex max-w-[34rem] items-center gap-2.5 rounded-xl border px-4 py-3 text-sm font-normal shadow-card backdrop-blur ${
               t.kind === 'error' ? 'border-unsold/40 bg-[#2a1519]/95 text-[#ffb4b4]' : 'border-sold/40 bg-[#0e2a1f]/95 text-[#9af0c6]'
             }`}
           >
@@ -77,7 +77,7 @@ export function Modal({ open, onClose, title, subtitle, children, footer, width 
           >
             <div className="flex items-start justify-between gap-4 border-b border-white/[0.06] px-6 py-4">
               <div>
-                <h2 className="text-lg font-bold tracking-tight">{title}</h2>
+                <h2 className="text-lg font-semibold tracking-tight">{title}</h2>
                 {subtitle && <p className="mt-0.5 text-sm text-muted">{subtitle}</p>}
               </div>
               <button className="btn-icon -mr-2" onClick={onClose} aria-label="Close"><X size={18} /></button>
@@ -137,7 +137,7 @@ export const SampleTag = () => <span className="chip-sample" title="Sample data 
 export const EmptyState = ({ icon: Icon, title, children }) => (
   <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 px-6 py-14 text-center">
     {Icon && <Icon size={28} className="mb-3 text-gold" />}
-    <p className="font-bold">{title}</p>
+    <p className="font-semibold">{title}</p>
     {children && <p className="mt-1 max-w-sm text-sm text-muted">{children}</p>}
   </div>
 );

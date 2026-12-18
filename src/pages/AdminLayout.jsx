@@ -53,8 +53,8 @@ export default function AdminLayout() {
             <Shield size={22} strokeWidth={2.6} />
           </div>
           <div className="leading-tight">
-            <div className="text-[13px] font-bold tracking-tight">Challenge Premier</div>
-            <div className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">League · Auction</div>
+            <div className="text-[13px] font-semibold tracking-tight">Challenge Premier</div>
+            <div className="text-[11px] font-medium uppercase tracking-[0.22em] text-gold">League · Auction</div>
           </div>
         </div>
 
@@ -65,7 +65,7 @@ export default function AdminLayout() {
               <button
                 key={id}
                 onClick={() => go(id)}
-                className={`relative flex items-center gap-3 rounded-xl px-3.5 py-3 text-left text-sm font-bold transition ${active ? 'text-gold' : 'text-muted hover:bg-white/[0.04] hover:text-white'}`}
+                className={`relative flex items-center gap-3 rounded-xl px-3.5 py-3 text-left text-sm font-medium transition ${active ? 'font-semibold text-gold' : 'text-muted hover:bg-white/[0.04] hover:text-white'}`}
               >
                 {active && <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-xl bg-gold/[0.11] ring-1 ring-gold/25" transition={{ type: 'spring', stiffness: 420, damping: 34 }} />}
                 <Icon size={18} className="relative" />
@@ -78,7 +78,7 @@ export default function AdminLayout() {
 
         <div className="mt-auto space-y-3">
           <div className="rounded-xl bg-bg/60 px-3.5 py-3 text-xs">
-            <div className="flex items-center gap-2 font-bold">
+            <div className="flex items-center gap-2 font-medium">
               <Radio size={14} className={displayOnline ? 'text-sold' : 'text-muted'} />
               {displayOnline ? 'Display connected' : 'No display tab open'}
             </div>
@@ -93,7 +93,7 @@ export default function AdminLayout() {
       {/* ------------------------------ content ------------------------------ */}
       <main className="min-w-0 flex-1 px-9 py-8">
         {storageError && (
-          <div className="mb-5 flex items-start gap-3 rounded-xl border border-unsold/40 bg-unsold/10 px-4 py-3 text-sm font-semibold text-[#ffb4b4]">
+          <div className="mb-5 flex items-start gap-3 rounded-xl border border-unsold/40 bg-unsold/10 px-4 py-3 text-sm font-normal text-[#ffb4b4]">
             <AlertTriangle size={18} className="mt-0.5 shrink-0" /> {storageError}
           </div>
         )}
@@ -120,13 +120,13 @@ export default function AdminLayout() {
             <label key={id} className={`flex cursor-pointer gap-3 rounded-xl border p-3.5 transition ${resetMode === id ? 'border-unsold/60 bg-unsold/10' : 'border-white/10 hover:bg-white/[0.04]'}`}>
               <input type="radio" name="reset" className="mt-1 accent-[#E34B4B]" checked={resetMode === id} onChange={() => setResetMode(id)} />
               <span>
-                <span className="block text-sm font-bold">{title}</span>
+                <span className="block text-sm font-semibold">{title}</span>
                 <span className="mt-0.5 block text-xs leading-relaxed text-muted">{text}</span>
               </span>
             </label>
           ))}
         </div>
-        <p className="mt-4 text-xs font-semibold text-unsold">This cannot be undone.</p>
+        <p className="mt-4 text-xs font-medium text-unsold">This cannot be undone.</p>
       </ConfirmDialog>
     </div>
   );

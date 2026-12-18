@@ -45,7 +45,7 @@ function PlayerForm({ player, onClose }) {
             <div className="grid grid-cols-4 gap-2">
               {POSITIONS.map((p) => (
                 <button key={p} type="button" onClick={() => setF((s) => ({ ...s, position: p }))}
-                  className={`rounded-xl border py-2.5 text-sm font-bold transition ${f.position === p ? 'border-gold bg-gold text-bg' : 'border-white/10 text-muted hover:bg-white/[0.05] hover:text-white'}`}>{p}</button>
+                  className={`rounded-xl border py-2.5 text-sm font-semibold transition ${f.position === p ? 'border-gold bg-gold text-bg' : 'border-white/10 text-muted hover:bg-white/[0.05] hover:text-white'}`}>{p}</button>
               ))}
             </div>
             <span className="mt-1.5 block text-xs text-muted">{POSITION_LABEL[f.position]}</span>
@@ -89,14 +89,14 @@ function ImportModal({ onClose }) {
       <input ref={file} type="file" accept=".csv,text/csv" hidden onChange={read} />
       <button onClick={() => file.current.click()} className="flex w-full flex-col items-center gap-2 rounded-2xl border border-dashed border-white/15 py-8 text-sm transition hover:border-gold/60 hover:bg-gold/[0.04]">
         <FileSpreadsheet className="text-gold" />
-        <span className="font-bold">{fileName || 'Choose a CSV file'}</span>
+        <span className="font-semibold">{fileName || 'Choose a CSV file'}</span>
         <span className="text-xs text-muted">Imported players get a generated placeholder photo unless a photo URL is supplied – edit any player to upload a real one.</span>
       </button>
 
-      {parsed?.fatal && <p className="mt-4 rounded-xl bg-unsold/10 px-4 py-3 text-sm font-semibold text-[#ffb4b4]">{parsed.fatal}</p>}
+      {parsed?.fatal && <p className="mt-4 rounded-xl bg-unsold/10 px-4 py-3 text-sm font-normal text-[#ffb4b4]">{parsed.fatal}</p>}
       {parsed && !parsed.fatal && (
         <div className="mt-5">
-          <div className="mb-2 flex gap-4 text-xs font-bold"><span className="text-sold">{valid} ready</span>{bad > 0 && <span className="text-unsold">{bad} with errors (will be skipped)</span>}</div>
+          <div className="mb-2 flex gap-4 text-xs font-medium"><span className="text-sold">{valid} ready</span>{bad > 0 && <span className="text-unsold">{bad} with errors (will be skipped)</span>}</div>
           <div className="max-h-64 overflow-y-auto rounded-xl border border-white/[0.06]">
             <table className="w-full text-left text-sm">
               <thead className="sticky top-0 bg-card text-[11px] uppercase tracking-wider text-muted">
@@ -105,9 +105,9 @@ function ImportModal({ onClose }) {
               <tbody className="divide-y divide-white/[0.04]">
                 {parsed.rows.map((r) => (
                   <tr key={r.line} className={r.error ? 'bg-unsold/[0.06]' : ''}>
-                    <td className="px-3 py-2 text-muted">{r.line}</td><td className="px-3 py-2 font-semibold">{r.name || '—'}</td>
+                    <td className="px-3 py-2 text-muted">{r.line}</td><td className="px-3 py-2 font-medium">{r.name || '—'}</td>
                     <td className="px-3 py-2">{r.position ?? '—'}</td><td className="px-3 py-2">{r.basePrice ? money(r.basePrice) : '—'}</td>
-                    <td className="px-3 py-2 text-xs font-semibold text-unsold">{r.error}</td>
+                    <td className="px-3 py-2 text-xs font-medium text-unsold">{r.error}</td>
                   </tr>
                 ))}
               </tbody>
@@ -149,7 +149,7 @@ export default function Players() {
 
       {hasSample && (
         <div className="mb-5 flex items-center gap-2.5 rounded-xl bg-white/[0.04] px-4 py-3 text-sm text-muted">
-          <Info size={16} className="shrink-0 text-gold" /> Players marked <SampleTag /> are sample data – edit or delete them, or use <b className="text-white">Reset auction → Remove all players</b> before importing your own list.
+          <Info size={16} className="shrink-0 text-gold" /> Players marked <SampleTag /> are sample data – edit or delete them, or use <b className="font-semibold text-white">Reset auction → Remove all players</b> before importing your own list.
         </div>
       )}
 
@@ -160,7 +160,7 @@ export default function Players() {
         </div>
         <div className="flex gap-1.5 rounded-xl bg-surface p-1">
           {['ALL', ...POSITIONS].map((p) => (
-            <button key={p} onClick={() => setPos(p)} className={`rounded-lg px-3.5 py-2 text-xs font-bold transition ${pos === p ? 'bg-gold text-bg' : 'text-muted hover:text-white'}`}>{p === 'ALL' ? 'All' : p}</button>
+            <button key={p} onClick={() => setPos(p)} className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${pos === p ? 'bg-gold text-bg' : 'text-muted hover:text-white'}`}>{p === 'ALL' ? 'All' : p}</button>
           ))}
         </div>
         <select className="input !w-40" value={status} onChange={(e) => setStatus(e.target.value)}>
@@ -186,7 +186,7 @@ export default function Players() {
                 </div>
                 <div className="mt-3 flex flex-col items-center gap-1.5">
                   <StatusChip status={p.status} />
-                  {t && <div className="flex items-center gap-1.5 text-xs font-bold text-muted"><TeamLogo team={t} className="h-4 w-4" /> {t.short} · <span className="text-sold">{money(p.soldPrice)}</span></div>}
+                  {t && <div className="flex items-center gap-1.5 text-xs font-medium text-muted"><TeamLogo team={t} className="h-4 w-4" /> {t.short} · <span className="font-bold text-sold">{money(p.soldPrice)}</span></div>}
                   {p.sample && <SampleTag />}
                 </div>
               </motion.div>
