@@ -1,0 +1,89 @@
+@import '@fontsource-variable/manrope';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  /* football-shield silhouette shared by every player card */
+  --shield: polygon(11% 0, 89% 0, 100% 6%, 100% 86%, 50% 100%, 0 86%, 0 6%);
+}
+
+html, body, #root { height: 100%; }
+body {
+  @apply bg-bg font-sans text-white antialiased;
+  font-feature-settings: 'tnum' 1, 'cv11' 1;
+}
+::selection { background: rgba(214, 169, 79, 0.35); }
+* { scrollbar-width: thin; scrollbar-color: #2a3a57 transparent; }
+
+@layer components {
+  /* ---------- surfaces ---------- */
+  .panel { @apply rounded-2xl border border-white/[0.06] bg-surface shadow-card; }
+  .panel-card { @apply rounded-2xl border border-white/[0.06] bg-card shadow-card; }
+  .label { @apply text-[11px] font-bold uppercase tracking-[0.14em] text-muted; }
+
+  /* ---------- buttons ---------- */
+  .btn {
+    @apply inline-flex select-none items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold
+      transition duration-150 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-35;
+  }
+  .btn-gold { @apply btn bg-gold text-bg shadow-[0_8px_24px_-10px_rgba(214,169,79,0.7)] hover:bg-gold-soft; }
+  .btn-blue { @apply btn bg-royal text-white hover:brightness-110; }
+  .btn-ghost { @apply btn border border-white/10 bg-white/[0.03] text-white hover:bg-white/[0.08]; }
+  .btn-sold { @apply btn bg-sold text-[#04210f] hover:brightness-110; }
+  .btn-unsold { @apply btn bg-unsold/15 text-unsold ring-1 ring-unsold/40 hover:bg-unsold/25; }
+  .btn-icon { @apply inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted transition hover:bg-white/10 hover:text-white; }
+
+  /* ---------- form controls ---------- */
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-bg/70 px-3.5 py-2.5 text-sm font-semibold text-white outline-none
+      transition placeholder:font-medium placeholder:text-muted/60 focus:border-gold/70 focus:ring-2 focus:ring-gold/20;
+  }
+  select.input { @apply appearance-none pr-9; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%239AA8BA' stroke-width='2.5' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+
+  /* ---------- chips ---------- */
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider; }
+  .chip-available { @apply chip bg-royal/15 text-[#7DB0FF]; }
+  .chip-live { @apply chip bg-gold/15 text-gold; }
+  .chip-sold { @apply chip bg-sold/15 text-sold; }
+  .chip-unsold { @apply chip bg-unsold/15 text-unsold; }
+  .chip-sample { @apply chip bg-white/[0.06] text-muted; }
+}
+
+/* ======================================================================
+   PLAYER TRADING CARD – dark shield, gold rim. All type is sized in
+   container-query units (cqw) so the same markup works at 160px or 600px.
+   ====================================================================== */
+.pc {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 100 / 138;
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.55));
+}
+.pc-rim, .pc-body { position: absolute; clip-path: var(--shield); }
+.pc-rim { inset: 0; background: linear-gradient(155deg, #F3DDA0 0%, #D6A94F 38%, #8B6820 100%); }
+.pc-body { inset: 1.7cqw; background: linear-gradient(180deg, #1C2B47 0%, #111C31 55%, #0B1322 100%); overflow: hidden; }
+.pc-photo { position: absolute; inset: 0 0 31cqw 0; }
+.pc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.pc-photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,13,25,0) 62%, #0F192C 100%); }
+.pc-pos {
+  position: absolute; top: 9cqw; left: 11cqw; z-index: 2;
+  background: #D6A94F; color: #080D19; font-weight: 800; font-size: 8.4cqw; line-height: 1;
+  padding: 2.2cqw 3.6cqw; border-radius: 2.4cqw; letter-spacing: 0.04em;
+}
+.pc-info { position: absolute; left: 0; right: 0; bottom: 17cqw; text-align: center; z-index: 2; padding: 0 6cqw; }
+.pc-name { font-weight: 800; font-size: 9.2cqw; line-height: 1.05; letter-spacing: 0.01em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc-line { height: 0.55cqw; width: 34cqw; margin: 2.6cqw auto; background: linear-gradient(90deg, transparent, #D6A94F, transparent); }
+.pc-price-label { font-weight: 700; font-size: 3.6cqw; letter-spacing: 0.22em; color: #9AA8BA; text-transform: uppercase; }
+.pc-price { font-weight: 800; font-size: 8cqw; line-height: 1.1; color: #D6A94F; }
+.pc-mark { position: absolute; left: 0; right: 0; bottom: 5.5cqw; text-align: center; font-weight: 800; font-size: 4.2cqw; letter-spacing: 0.4em; color: rgba(214, 169, 79, 0.55); padding-left: 0.4em; }
+
+/* gentle shimmer used on SOLD / bidding highlights */
+@keyframes sheen { from { transform: translateX(-120%); } to { transform: translateX(220%); } }
+.sheen::after { content: ''; position: absolute; inset: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255,255,255,0.18), transparent); animation: sheen 2.8s ease-in-out infinite; }
+
+@keyframes pulse-ring { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.live-dot { animation: pulse-ring 1.4s ease-in-out infinite; }
