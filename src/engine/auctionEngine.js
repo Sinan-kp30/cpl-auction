@@ -14,6 +14,8 @@ import { makeAvatar, makeLogo, teamColor } from '../lib/avatar.js';
 import { money, uid, shortCode, POSITIONS } from '../lib/format.js';
 
 export const TIMER_MS = 20000;
+export const MIN_TIMER_SECONDS = 1;
+export const MAX_TIMER_SECONDS = 300;
 export const UNDO_LIMIT = 100;
 
 export const STATUS = { AVAILABLE: 'Available', IN_AUCTION: 'In Auction', SOLD: 'Sold', UNSOLD: 'Unsold' };
@@ -23,7 +25,7 @@ export const PHASE = { WAITING: 'waiting', READY: 'ready', BIDDING: 'bidding', S
 /* Initial state                                                       */
 /* ------------------------------------------------------------------ */
 
-const idleTimer = () => ({ status: 'idle', endsAt: null, remainingMs: TIMER_MS });
+const idleTimer = () => ({ status: 'idle', endsAt: null, remainingMs: TIMER_MS, durationMs: TIMER_MS });
 
 export const emptyLive = () => ({
   phase: PHASE.WAITING,
@@ -167,13 +169,18 @@ export function reduce(state, action, now = Date.now()) {
 
     case 'start_auction': {
       if (live.phase !== PHASE.READY) return fail(state, 'Select an available player first.');
+      const durationSeconds = action.durationSeconds ?? TIMER_MS / 1000;
+      if (!Number.isInteger(durationSeconds) || durationSeconds < MIN_TIMER_SECONDS || durationSeconds > MAX_TIMER_SECONDS) {
+        return fail(state, `Timer duration must be between ${MIN_TIMER_SECONDS} and ${MAX_TIMER_SECONDS} seconds.`);
+      }
+      const durationMs = durationSeconds * 1000;
       const player = playerById(state, live.playerId);
       return ok(
         commitAction(state, now, { type: 'START', playerId: live.playerId, playerName: player?.name, lot: live.lot }, (s) => ({
           ...s,
           auction: {
             ...s.auction,
-            live: { ...s.auction.live, phase: PHASE.BIDDING, timer: { status: 'running', endsAt: now + TIMER_MS, remainingMs: TIMER_MS } },
+            live: { ...s.auction.live, phase: PHASE.BIDDING, timer: { status: 'running', endsAt: now + durationMs, remainingMs: durationMs, durationMs } },
           },
         })),
       );
@@ -187,8 +194,9 @@ export function reduce(state, action, now = Date.now()) {
 
     case 'resume_timer': {
       if (live.phase !== PHASE.BIDDING || live.timer.status !== 'paused') return fail(state, 'The timer is not paused.');
-      const remainingMs = live.timer.remainingMs > 0 ? live.timer.remainingMs : TIMER_MS;
-      return ok({ ...state, auction: { ...auction, live: { ...live, timer: { status: 'running', endsAt: now + remainingMs, remainingMs } } } });
+      const durationMs = live.timer.durationMs ?? TIMER_MS;
+      const remainingMs = live.timer.remainingMs > 0 ? live.timer.remainingMs : durationMs;
+      return ok({ ...state, auction: { ...auction, live: { ...live, timer: { status: 'running', endsAt: now + remainingMs, remainingMs, durationMs } } } });
     }
 
     case 'add_bid': {
@@ -216,8 +224,8 @@ export function reduce(state, action, now = Date.now()) {
             live: {
               ...s.auction.live,
               bids: [...s.auction.live.bids, { teamId: team.id, amount, ts: now }],
-              // every bid restarts the 20-second clock (and resumes it if it was paused)
-              timer: { status: 'running', endsAt: now + TIMER_MS, remainingMs: TIMER_MS },
+              // Every bid restarts the selected clock duration (and resumes it if paused).
+              timer: { status: 'running', endsAt: now + (live.timer.durationMs ?? TIMER_MS), remainingMs: live.timer.durationMs ?? TIMER_MS, durationMs: live.timer.durationMs ?? TIMER_MS },
             },
           },
         })),
@@ -278,10 +286,10 @@ export function reduce(state, action, now = Date.now()) {
       const dyn = new Map(snap.players.map(([id, status, soldTo, soldPrice]) => [id, { status, soldTo, soldPrice }]));
       const players = state.players.map((p) => (dyn.has(p.id) ? { ...p, ...dyn.get(p.id) } : p));
       const restored = snap.live;
-      // A restored clock never resumes by itself: bidding comes back paused on a fresh 20s.
+      // A restored clock never resumes by itself: bidding comes back paused on its selected duration.
       const liveRestored =
         restored.phase === PHASE.BIDDING
-          ? { ...restored, timer: { status: 'paused', endsAt: null, remainingMs: TIMER_MS } }
+          ? { ...restored, timer: { status: 'paused', endsAt: null, remainingMs: restored.timer.durationMs ?? TIMER_MS, durationMs: restored.timer.durationMs ?? TIMER_MS } }
           : { ...restored, timer: idleTimer() };
       const undone = auction.history.find((h) => h.id === snap.historyId);
       const history = auction.history.map((h) => (h.id === snap.historyId ? { ...h, undone: true } : h));

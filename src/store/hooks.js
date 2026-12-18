@@ -23,7 +23,7 @@ export function useCountdown(timer) {
     return () => clearInterval(id);
   }, [timer.status, timer.endsAt]);
   const ms = timerRemaining(timer);
-  return { ms, seconds: Math.ceil(ms / 1000), fraction: ms / TIMER_MS, running: timer.status === 'running', expired: timer.status !== 'idle' && ms <= 0 };
+  return { ms, seconds: Math.ceil(ms / 1000), fraction: ms / (timer.durationMs ?? TIMER_MS), running: timer.status === 'running', expired: timer.status !== 'idle' && ms <= 0 };
 }
 
 /** Admin side: is a /display tab alive? (heartbeat every 2s, stale after 5s) */

@@ -7,7 +7,7 @@ import PlayerCard from '../components/PlayerCard.jsx';
 import ActivityList from '../components/ActivityList.jsx';
 import { TeamLogo, TimerRing } from '../components/Bits.jsx';
 import { money, POSITION_LABEL } from '../lib/format.js';
-import { PHASE, STATUS, bidBlocker, currentBidAmount, highestBid, minNextBid } from '../engine/auctionEngine.js';
+import { MAX_TIMER_SECONDS, MIN_TIMER_SECONDS, PHASE, STATUS, bidBlocker, currentBidAmount, highestBid, minNextBid } from '../engine/auctionEngine.js';
 
 const INCREMENTS = [500, 1000, 2500, 5000];
 const PHASE_LABEL = {
@@ -155,6 +155,7 @@ export default function LiveAuction() {
   const cd = useCountdown(live.timer);
   const [confirmSold, setConfirmSold] = useState(false);
   const [confirmUnsold, setConfirmUnsold] = useState(false);
+  const [timerSeconds, setTimerSeconds] = useState(20);
 
   const top = highestBid(live);
   const leader = top ? state.teams.find((t) => t.id === top.teamId) : null;
@@ -165,6 +166,7 @@ export default function LiveAuction() {
   const firstAvailable = state.players.find((p) => p.status === STATUS.AVAILABLE);
 
   const act = (type, msg) => () => report(dispatch({ type }), msg);
+  const startAuction = () => report(dispatch({ type: 'start_auction', durationSeconds: Number(timerSeconds) }));
   const unsold = () => (top ? setConfirmUnsold(true) : report(dispatch({ type: 'mark_unsold' })));
 
   const afterStats = leader ? stats[leader.id] : null;
@@ -240,10 +242,24 @@ export default function LiveAuction() {
 
         {/* controls */}
         <div className="panel grid grid-cols-12 gap-2.5 p-4">
-          <button className="btn-blue col-span-3 !px-3" disabled={phase !== PHASE.READY} onClick={act('start_auction')}><Play size={16} /> Start Auction</button>
-          <button className="btn-ghost col-span-3 !px-3" disabled={!(phase === PHASE.BIDDING && live.timer.status === 'running')} onClick={act('pause_timer')}><Pause size={16} /> Pause Timer</button>
-          <button className="btn-ghost col-span-3 !px-3" disabled={!(phase === PHASE.BIDDING && live.timer.status === 'paused')} onClick={act('resume_timer')}><PlayCircle size={16} /> Resume Timer</button>
-          <button className="btn-ghost col-span-3 !px-3" disabled={state.auction.undoStack.length === 0} onClick={act('undo', 'Last action undone')}><Undo2 size={16} /> Undo Last Action</button>
+          <label className="col-span-3 flex items-center gap-2 rounded-xl border border-white/10 bg-black/25 px-3 text-xs font-semibold text-muted">
+            Timer (sec)
+            <input
+              className="input !w-20 !px-2 !py-2 text-center"
+              type="number"
+              min={MIN_TIMER_SECONDS}
+              max={MAX_TIMER_SECONDS}
+              step="1"
+              value={timerSeconds}
+              disabled={phase !== PHASE.READY}
+              onChange={(e) => setTimerSeconds(e.target.value)}
+              aria-label="Auction timer duration in seconds"
+            />
+          </label>
+          <button className="btn-blue col-span-3 !px-3" disabled={phase !== PHASE.READY || !Number.isInteger(Number(timerSeconds)) || Number(timerSeconds) < MIN_TIMER_SECONDS || Number(timerSeconds) > MAX_TIMER_SECONDS} onClick={startAuction}><Play size={16} /> Start Auction</button>
+          <button className="btn-ghost col-span-2 !px-3" disabled={!(phase === PHASE.BIDDING && live.timer.status === 'running')} onClick={act('pause_timer')}><Pause size={16} /> Pause</button>
+          <button className="btn-ghost col-span-2 !px-3" disabled={!(phase === PHASE.BIDDING && live.timer.status === 'paused')} onClick={act('resume_timer')}><PlayCircle size={16} /> Resume</button>
+          <button className="btn-ghost col-span-2 !px-3" disabled={state.auction.undoStack.length === 0} onClick={act('undo', 'Last action undone')}><Undo2 size={16} /> Undo</button>
           <button className="btn-sold col-span-4 !py-3" disabled={!(phase === PHASE.BIDDING && top)} onClick={() => setConfirmSold(true)}><BadgeCheck size={17} /> Mark SOLD</button>
           <button className="btn-unsold col-span-4 !py-3" disabled={!(phase === PHASE.READY || phase === PHASE.BIDDING)} onClick={unsold}><XCircle size={17} /> Mark UNSOLD</button>
           <button className="btn-gold col-span-4 !py-3" disabled={!(phase === PHASE.SOLD || phase === PHASE.UNSOLD)} onClick={act('next_player')}><SkipForward size={17} /> Next Player</button>

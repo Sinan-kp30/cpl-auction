@@ -55,6 +55,19 @@ test('bid rules: base price floor, strictly higher, no self-outbid, timer reset'
   assert.equal(timerRemaining(s.auction.live.timer, clock), TIMER_MS);
 });
 
+test('custom auction timer is used at start and reset after each bid', () => {
+  let s = run(run(initialState(), { type: 'select_player', playerId: 'player-1' }), { type: 'start_auction', durationSeconds: 45 });
+  assert.equal(timerRemaining(s.auction.live.timer, clock), 45000);
+  assert.equal(s.auction.live.timer.durationMs, 45000);
+  s = run(s, { type: 'add_bid', teamId: 'team-1', amount: 5000 });
+  assert.equal(timerRemaining(s.auction.live.timer, clock), 45000);
+});
+
+test('invalid custom auction timer is rejected without changing state', () => {
+  const ready = run(initialState(), { type: 'select_player', playerId: 'player-1' });
+  run(ready, { type: 'start_auction', durationSeconds: 0 }, { expectError: /between 1 and 300 seconds/ });
+});
+
 test('pause / resume keeps the remaining time', () => {
   let s = onBlock(initialState(), 'player-1');
   const t0 = s.auction.live.timer.endsAt - TIMER_MS;
