@@ -9,7 +9,7 @@ export function TimerRing({ seconds, fraction, active, size = '7rem', stroke = 7
   const r = 45;
   const c = 2 * Math.PI * r;
   const urgent = active && seconds <= 5;
-  const color = urgent ? '#E34B4B' : '#D6A94F';
+  const color = urgent ? '#E34B4B' : '#3B82F6';
   return (
     <div className="relative shrink-0" style={{ width: size, height: size }}>
       <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">
@@ -21,7 +21,7 @@ export function TimerRing({ seconds, fraction, active, size = '7rem', stroke = 7
         />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className={`font-extrabold leading-none ${urgent ? 'live-dot text-unsold' : 'text-white'}`} style={{ fontSize: `calc(${size} * 0.38)` }}>{seconds}</span>
+        <span className={`font-bold leading-none ${urgent ? 'live-dot text-unsold' : 'text-white'}`} style={{ fontSize: `calc(${size} * 0.38)` }}>{seconds}</span>
         {label && <span className="mt-[2%] font-bold uppercase tracking-[0.2em] text-muted" style={{ fontSize: `calc(${size} * 0.1)` }}>sec</span>}
       </div>
     </div>

@@ -73,11 +73,11 @@ function SquadModal({ team, stats, onClose }) {
             <li key={p.id} className="flex items-center gap-3.5 py-3">
               <img src={p.photo} alt="" className="h-12 w-12 rounded-xl object-cover object-top ring-1 ring-white/10" />
               <div className="min-w-0 flex-1">
-                <div className="truncate font-extrabold">{p.name}</div>
+                <div className="truncate font-bold">{p.name}</div>
                 <div className="text-xs font-semibold text-muted">Base {money(p.basePrice)}</div>
               </div>
-              <span className="rounded-md bg-gold px-2 py-0.5 text-xs font-extrabold text-bg">{p.position}</span>
-              <span className="w-24 text-right font-extrabold text-gold">{money(p.soldPrice)}</span>
+              <span className="rounded-md bg-gold px-2 py-0.5 text-xs font-bold text-bg">{p.position}</span>
+              <span className="w-24 text-right font-bold text-gold">{money(p.soldPrice)}</span>
             </li>
           ))}
         </ul>
@@ -116,7 +116,7 @@ export default function Teams() {
                   <TeamLogo team={t} className="h-16 w-16" />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-2">
-                      <h3 className="truncate text-lg font-extrabold">{t.name}</h3>
+                      <h3 className="truncate text-lg font-bold">{t.name}</h3>
                       {t.sample && <SampleTag />}
                     </div>
                     <div className="mt-0.5 text-xs font-bold uppercase tracking-[0.18em] text-gold">{t.short}</div>
@@ -128,7 +128,7 @@ export default function Teams() {
                   {[['Budget', money(s.budget), 'text-white'], ['Spent', money(s.spent), 'text-royal'], ['Remaining', money(s.remaining), 'text-gold']].map(([l, v, c]) => (
                     <div key={l} className="rounded-xl bg-bg/50 px-3 py-2.5">
                       <div className="label !text-[9.5px]">{l}</div>
-                      <div className={`mt-1 truncate text-[15px] font-extrabold ${c}`}>{v}</div>
+                      <div className={`mt-1 truncate text-[15px] font-bold ${c}`}>{v}</div>
                     </div>
                   ))}
                 </div>

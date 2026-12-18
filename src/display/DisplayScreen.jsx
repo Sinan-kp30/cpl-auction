@@ -62,12 +62,12 @@ function Header({ state, live, idle, full, toggleFull }) {
       <div className="flex items-center gap-[1.1rem]">
         <div className="grid h-[3.4rem] w-[3.4rem] place-items-center rounded-[0.9rem] bg-gold text-bg"><Shield size={26} strokeWidth={2.6} /></div>
         <div className="leading-none">
-          <div className="text-[1.7rem] font-extrabold tracking-[0.06em]">CHALLENGE PREMIER LEAGUE</div>
+          <div className="text-[1.7rem] font-bold tracking-[0.06em]">CHALLENGE PREMIER LEAGUE</div>
           <div className="mt-[0.45rem] text-[0.95rem] font-bold uppercase tracking-[0.5em] text-gold">Player Auction</div>
         </div>
       </div>
 
-      <div className={`absolute left-1/2 flex -translate-x-1/2 items-center gap-[0.7rem] rounded-full px-[1.5rem] py-[0.6rem] text-[1.1rem] font-extrabold tracking-[0.25em] ${started ? 'bg-unsold/15 text-[#ff8a8a] ring-1 ring-unsold/40' : 'bg-white/[0.06] text-muted'}`}>
+      <div className={`absolute left-1/2 flex -translate-x-1/2 items-center gap-[0.7rem] rounded-full px-[1.5rem] py-[0.6rem] text-[1.1rem] font-bold tracking-[0.25em] ${started ? 'bg-unsold/15 text-[#ff8a8a] ring-1 ring-unsold/40' : 'bg-white/[0.06] text-muted'}`}>
         <span className={`h-[0.7rem] w-[0.7rem] rounded-full ${started ? 'live-dot bg-unsold' : 'bg-muted'}`} />
         {started ? 'AUCTION LIVE' : 'STANDBY'}
       </div>
@@ -75,7 +75,7 @@ function Header({ state, live, idle, full, toggleFull }) {
       <div className="flex items-center gap-[1.5rem]">
         <div className="text-right leading-none">
           <div className="text-[0.85rem] font-bold uppercase tracking-[0.3em] text-muted">Auction</div>
-          <div className="mt-[0.35rem] text-[2rem] font-extrabold text-gold">
+          <div className="mt-[0.35rem] text-[2rem] font-bold text-gold">
             {state.auction.lotCounter > 0 ? `#${pad(live.lot || state.auction.lotCounter)}` : '—'}
             <span className="ml-[0.5rem] text-[1.1rem] font-bold text-muted">/ {state.players.length}</span>
           </div>
@@ -107,15 +107,15 @@ function TeamStrip({ state, stats, highlightId, tone }) {
               <div className="flex items-center gap-[0.9rem]">
                 <TeamLogo team={t} className="h-[3.6rem] w-[3.6rem]" />
                 <div className="min-w-0">
-                  <div className="truncate text-[1.1rem] font-extrabold leading-tight">{t.name}</div>
+                  <div className="truncate text-[1.1rem] font-bold leading-tight">{t.name}</div>
                   <div className="text-[0.85rem] font-semibold text-muted">{s.count}/{s.maxSquad} players</div>
                 </div>
               </div>
               <div className="mt-[0.85rem] flex items-end justify-between">
                 <div className="text-[0.7rem] font-bold uppercase tracking-[0.2em] text-muted">Remaining</div>
-                <div className="text-[1.55rem] font-extrabold leading-none text-gold">{money(s.remaining)}</div>
+                <div className="text-[1.55rem] font-bold leading-none text-gold">{money(s.remaining)}</div>
               </div>
-              {hot && <div className={`absolute -top-[0.7rem] left-1/2 -translate-x-1/2 rounded-full px-[0.8rem] py-[0.15rem] text-[0.7rem] font-extrabold uppercase tracking-[0.2em] ${tone === 'sold' ? 'bg-sold text-[#04210f]' : 'bg-gold text-bg'}`}>{tone === 'sold' ? 'Won' : 'Leading'}</div>}
+              {hot && <div className={`absolute -top-[0.7rem] left-1/2 -translate-x-1/2 rounded-full px-[0.8rem] py-[0.15rem] text-[0.7rem] font-bold uppercase tracking-[0.2em] ${tone === 'sold' ? 'bg-sold text-[#04210f]' : 'bg-gold text-bg'}`}>{tone === 'sold' ? 'Won' : 'Leading'}</div>}
             </motion.div>
           );
         })}
@@ -133,7 +133,7 @@ function WaitingView({ started }) {
         ))}
         <div className="grid h-[8.5rem] w-[8.5rem] place-items-center rounded-[2rem] bg-gold text-bg shadow-[0_0_4rem_-0.5rem_rgba(214,169,79,0.6)]"><Shield size={72} strokeWidth={2.4} /></div>
       </div>
-      <h2 className="mt-[1.5rem] text-[4.2rem] font-extrabold leading-none tracking-tight">{started ? 'Next player coming up' : 'Welcome to the auction'}</h2>
+      <h2 className="mt-[1.5rem] text-[4.2rem] font-bold leading-none tracking-tight">{started ? 'Next player coming up' : 'Welcome to the auction'}</h2>
       <p className="mt-[1.2rem] text-[1.5rem] font-semibold text-muted">{started ? 'Please stand by' : 'The auction will begin shortly'}</p>
     </motion.div>
   );
@@ -144,7 +144,7 @@ const Stamp = ({ children, color, glow, delay = 0 }) => (
     initial={{ scale: 3, rotate: -14, opacity: 0 }}
     animate={{ scale: 1, rotate: -5, opacity: 1 }}
     transition={{ type: 'spring', stiffness: 260, damping: 16, delay }}
-    className="inline-block rounded-[1.5rem] border-[0.5rem] px-[3rem] py-[0.4rem] text-[11rem] font-extrabold leading-none tracking-[0.04em]"
+    className="inline-block rounded-[1.5rem] border-[0.5rem] px-[3rem] py-[0.4rem] text-[11rem] font-bold leading-none tracking-[0.04em]"
     style={{ color, borderColor: color, boxShadow: `0 0 5rem -1rem ${glow}, inset 0 0 3rem -1.5rem ${glow}` }}
   >
     {children}
@@ -162,13 +162,13 @@ function SoldView({ player, team, stats }) {
         <TeamLogo team={team} className="h-[8.5rem] w-[8.5rem]" />
         <div>
           <div className="text-[1rem] font-bold uppercase tracking-[0.35em] text-muted">Sold to</div>
-          <div className="text-[3.8rem] font-extrabold leading-none">{team?.name}</div>
+          <div className="text-[3.8rem] font-bold leading-none">{team?.name}</div>
           <div className="mt-[0.7rem] text-[1.3rem] font-semibold text-muted">{player.name} · {stats?.count}/{stats?.maxSquad} players</div>
         </div>
       </motion.div>
       <motion.div initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.75, type: 'spring', stiffness: 200, damping: 16 }} className="mt-[1.6rem]">
         <div className="text-[1rem] font-bold uppercase tracking-[0.35em] text-muted">Final price</div>
-        <div className="text-[8rem] font-extrabold leading-none tracking-tight text-gold">{money(player.soldPrice)}</div>
+        <div className="text-[8rem] font-bold leading-none tracking-tight text-gold">{money(player.soldPrice)}</div>
       </motion.div>
     </motion.div>
   );
@@ -179,7 +179,7 @@ function UnsoldView({ player }) {
     <motion.div key="unsold" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="flex flex-1 flex-col items-start justify-center">
       <Stamp color="#E34B4B" glow="rgba(227,75,75,0.6)">UNSOLD</Stamp>
       <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }} className="mt-[3rem]">
-        <div className="text-[4.2rem] font-extrabold leading-none">{player.name}</div>
+        <div className="text-[4.2rem] font-bold leading-none">{player.name}</div>
         <div className="mt-[1rem] text-[1.6rem] font-semibold text-muted">No team secured {player.name.split(' ')[0]} this round</div>
       </motion.div>
     </motion.div>
@@ -194,11 +194,11 @@ function BidView({ player, live, state, stats, cd }) {
     <motion.div key="bid" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} className="flex min-w-0 flex-1 flex-col justify-center">
       <div className="flex items-start justify-between gap-[2rem]">
         <div className="min-w-0">
-          <div className="text-[1.3rem] font-extrabold uppercase tracking-[0.4em] text-gold">{POSITION_LABEL[player.position]}</div>
-          <h1 className="mt-[0.9rem] line-clamp-2 text-[6.2rem] font-extrabold leading-[0.98] tracking-tight">{player.name}</h1>
+          <div className="text-[1.3rem] font-bold uppercase tracking-[0.4em] text-gold">{POSITION_LABEL[player.position]}</div>
+          <h1 className="mt-[0.9rem] line-clamp-2 text-[6.2rem] font-bold leading-[0.98] tracking-tight">{player.name}</h1>
           <div className="mt-[1.4rem] flex items-baseline gap-[1rem]">
             <span className="text-[1rem] font-bold uppercase tracking-[0.3em] text-muted">Base price</span>
-            <span className="text-[2.4rem] font-extrabold">{money(player.basePrice)}</span>
+            <span className="text-[2.4rem] font-bold">{money(player.basePrice)}</span>
           </div>
         </div>
         {bidding && <TimerRing seconds={cd.seconds} fraction={cd.fraction} active={cd.running} size="11rem" stroke={6} />}
@@ -218,7 +218,7 @@ function BidView({ player, live, state, stats, cd }) {
                   animate={{ scale: 1, y: 0, opacity: 1, filter: 'brightness(1)' }}
                   exit={{ opacity: 0, y: 26 }}
                   transition={{ type: 'spring', stiffness: 380, damping: 22 }}
-                  className={`absolute left-0 top-0 whitespace-nowrap text-[10rem] font-extrabold leading-[1.05] tracking-tight ${top ? 'text-gold' : 'text-white/25'}`}
+                  className={`absolute left-0 top-0 whitespace-nowrap text-[10rem] font-bold leading-[1.05] tracking-tight ${top ? 'text-gold' : 'text-white/25'}`}
                 >
                   {money(top?.amount ?? player.basePrice)}
                 </motion.div>
@@ -229,7 +229,7 @@ function BidView({ player, live, state, stats, cd }) {
             <div className="text-[1.05rem] font-bold uppercase tracking-[0.35em] text-muted">Leading</div>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={leader?.id ?? 'none'} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -24 }} className="mt-[0.7rem] flex items-center gap-[1.2rem]">
-                {leader ? <><TeamLogo team={leader} className="h-[6.5rem] w-[6.5rem]" /><div className="text-[2.6rem] font-extrabold leading-[1.05]">{leader.name}</div></> : <div className="text-[2.2rem] font-bold text-muted">Awaiting bids…</div>}
+                {leader ? <><TeamLogo team={leader} className="h-[6.5rem] w-[6.5rem]" /><div className="text-[2.6rem] font-bold leading-[1.05]">{leader.name}</div></> : <div className="text-[2.2rem] font-bold text-muted">Awaiting bids…</div>}
               </motion.div>
             </AnimatePresence>
           </div>
@@ -237,7 +237,7 @@ function BidView({ player, live, state, stats, cd }) {
       ) : (
         <div>
           <div className="text-[1.05rem] font-bold uppercase tracking-[0.35em] text-muted">Starting at</div>
-          <div className="text-[10rem] font-extrabold leading-[1.05] tracking-tight text-gold">{money(player.basePrice)}</div>
+          <div className="text-[10rem] font-bold leading-[1.05] tracking-tight text-gold">{money(player.basePrice)}</div>
           <div className="mt-[0.8rem] inline-flex items-center gap-[0.8rem] rounded-full bg-royal/15 px-[1.4rem] py-[0.6rem] text-[1.2rem] font-bold tracking-[0.2em] text-[#7DB0FF]"><span className="live-dot h-[0.6rem] w-[0.6rem] rounded-full bg-royal" /> BIDDING OPENS SHORTLY</div>
         </div>
       )}

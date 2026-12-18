@@ -18,7 +18,7 @@ function Stat({ icon: Icon, label, value, tone = 'text-gold', i }) {
         <span className="label">{label}</span>
         <span className={`grid h-9 w-9 place-items-center rounded-xl bg-white/[0.05] ${tone}`}><Icon size={17} /></span>
       </div>
-      <div className="mt-4 text-[34px] font-extrabold leading-none tracking-tight">{value}</div>
+      <div className="mt-4 text-[34px] font-bold leading-none tracking-tight">{value}</div>
     </motion.div>
   );
 }
@@ -50,7 +50,7 @@ export default function Dashboard() {
           <div className="relative flex items-center justify-between gap-6">
             <div>
               <div className="label text-gold">Auction control</div>
-              <h2 className="mt-2 text-2xl font-extrabold tracking-tight">{inProgress ? 'Auction in progress' : 'Ready when you are'}</h2>
+              <h2 className="mt-2 text-2xl font-bold tracking-tight">{inProgress ? 'Auction in progress' : 'Ready when you are'}</h2>
               <p className="mt-1.5 max-w-md text-sm text-muted">
                 {inProgress ? 'A player is on the block. Jump back into the live console.' : `${totals.pending} players waiting. Open the console, pick a player and start bidding.`}
               </p>
@@ -72,13 +72,13 @@ export default function Dashboard() {
 
         {/* recent activity */}
         <div className="panel row-span-2 p-5">
-          <h3 className="mb-1 text-sm font-extrabold">Recent auction activity</h3>
+          <h3 className="mb-1 text-sm font-bold">Recent auction activity</h3>
           <ActivityList history={state.auction.history} limit={9} />
         </div>
 
         {/* teams */}
         <div>
-          <h3 className="mb-3 text-sm font-extrabold">Teams</h3>
+          <h3 className="mb-3 text-sm font-bold">Teams</h3>
           <div className="grid grid-cols-3 gap-4">
             {state.teams.map((t) => {
               const s = stats[t.id];
@@ -88,14 +88,14 @@ export default function Dashboard() {
                   <div className="flex items-center gap-3">
                     <TeamLogo team={t} className="h-11 w-11" />
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-extrabold">{t.name}</div>
+                      <div className="truncate text-sm font-bold">{t.name}</div>
                       <div className="text-xs font-semibold text-muted">{s.count}/{s.maxSquad} players</div>
                     </div>
                   </div>
                   <div className="mt-4 flex items-end justify-between">
                     <div>
                       <div className="label">Remaining</div>
-                      <div className="mt-0.5 text-lg font-extrabold text-gold">{money(s.remaining)}</div>
+                      <div className="mt-0.5 text-lg font-bold text-gold">{money(s.remaining)}</div>
                     </div>
                     <div className="text-right text-xs font-semibold text-muted">of {money(s.budget)}</div>
                   </div>

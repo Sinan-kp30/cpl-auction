@@ -17,6 +17,10 @@ export default function App() {
 
   return (
     <>
+      <div className="bz-bg" aria-hidden="true">
+        <i className="b1" /><i className="b2" /><i className="b3" />
+        <i className="b4" /><i className="b5" /><i className="b6" />
+      </div>
       {display ? <DisplayScreen /> : <AdminLayout />}
       <Toaster />
     </>

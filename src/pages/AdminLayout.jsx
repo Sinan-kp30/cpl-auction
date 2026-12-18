@@ -47,13 +47,13 @@ export default function AdminLayout() {
   return (
     <div className="flex min-h-screen">
       {/* ------------------------------ sidebar ------------------------------ */}
-      <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col border-r border-white/[0.06] bg-surface px-4 py-6">
+      <aside className="sticky top-0 flex h-screen w-64 shrink-0 flex-col border-r border-white/[0.06] bg-black/25 px-4 py-6 backdrop-blur-sm">
         <div className="mb-8 flex items-center gap-3 px-2">
           <div className="grid h-11 w-11 place-items-center rounded-xl bg-gold text-bg shadow-[0_8px_22px_-8px_rgba(214,169,79,0.8)]">
             <Shield size={22} strokeWidth={2.6} />
           </div>
           <div className="leading-tight">
-            <div className="text-[13px] font-extrabold tracking-tight">Challenge Premier</div>
+            <div className="text-[13px] font-bold tracking-tight">Challenge Premier</div>
             <div className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold">League · Auction</div>
           </div>
         </div>

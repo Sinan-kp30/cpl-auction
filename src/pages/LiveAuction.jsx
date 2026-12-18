@@ -34,7 +34,7 @@ function PlayerPool({ players, live }) {
     <div className="sticky top-0 shrink-0 self-start py-8">
     <div className="panel flex h-[calc(100vh-4rem)] w-[19.5rem] flex-col p-4">
       <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-sm font-extrabold">Player pool</h3>
+        <h3 className="text-sm font-bold">Player pool</h3>
         <span className="text-xs font-bold text-muted">{open} available</span>
       </div>
       <div className="relative mb-3">
@@ -54,7 +54,7 @@ function PlayerPool({ players, live }) {
             >
               <img src={p.photo} alt="" className="h-11 w-11 rounded-lg object-cover object-top ring-1 ring-white/10" />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-[13px] font-extrabold">{p.name}</span>
+                <span className="block truncate text-[13px] font-bold">{p.name}</span>
                 <span className="text-[11px] font-semibold text-muted">{p.position} · {money(p.basePrice)}</span>
               </span>
               <StatusChip status={p.status} />
@@ -98,9 +98,9 @@ function BidPanel({ state, stats, live, player }) {
         <div>
           <div className="label mb-2">Bid amount</div>
           <div className="relative">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-extrabold text-gold">₹</span>
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-xl font-bold text-gold">₹</span>
             <input
-              ref={input} inputMode="numeric" className="input !py-3.5 !pl-9 !text-2xl !font-extrabold" placeholder={String(min)}
+              ref={input} inputMode="numeric" className="input !py-3.5 !pl-9 !text-2xl !font-bold" placeholder={String(min)}
               value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^\d]/g, ''))}
               onKeyDown={(e) => e.key === 'Enter' && submit()}
             />
@@ -132,11 +132,11 @@ function BidPanel({ state, stats, live, player }) {
                 >
                   <TeamLogo team={t} className="h-10 w-10" />
                   <span className="min-w-0">
-                    <span className="block truncate text-[13px] font-extrabold">{t.short}</span>
+                    <span className="block truncate text-[13px] font-bold">{t.short}</span>
                     <span className="block truncate text-[11px] font-bold text-gold">{money(s.remaining)}</span>
                     <span className="block text-[10.5px] font-semibold text-muted">{s.count}/{s.maxSquad} players</span>
                   </span>
-                  {note === 'Leading' && <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-gold px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-bg">Leading</span>}
+                  {note === 'Leading' && <span className="absolute -top-2 left-1/2 -translate-x-1/2 rounded-full bg-gold px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-bg">Leading</span>}
                   {blocked && <AlertCircle size={14} className="absolute right-2 top-2 text-unsold" />}
                 </button>
               );
@@ -177,8 +177,8 @@ export default function LiveAuction() {
         {/* top strip */}
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <h1 className="text-[28px] font-extrabold leading-none tracking-tight">Live Auction</h1>
-            {live.lot > 0 && <span className="rounded-lg bg-white/[0.06] px-2.5 py-1 text-xs font-extrabold text-muted">Auction #{String(live.lot).padStart(2, '0')}</span>}
+            <h1 className="text-[28px] font-bold leading-none tracking-tight">Live Auction</h1>
+            {live.lot > 0 && <span className="rounded-lg bg-white/[0.06] px-2.5 py-1 text-xs font-bold text-muted">Auction #{String(live.lot).padStart(2, '0')}</span>}
             <span className={`chip ${phaseCls}`}>{phase === PHASE.BIDDING && <span className="live-dot h-1.5 w-1.5 rounded-full bg-gold" />}{phaseLabel}</span>
           </div>
           <a className="btn-ghost !py-2 !text-xs" href="/display" target="_blank" rel="noreferrer"><ExternalLink size={14} /> Open big screen</a>
@@ -191,7 +191,7 @@ export default function LiveAuction() {
             {!player ? (
               <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="relative flex h-72 flex-col items-center justify-center text-center">
                 <Users size={30} className="mb-3 text-gold" />
-                <h2 className="text-xl font-extrabold">No player on the block</h2>
+                <h2 className="text-xl font-bold">No player on the block</h2>
                 <p className="mt-1 max-w-sm text-sm text-muted">Pick a player from the pool on the left{phase === PHASE.WAITING ? ', or let the next available one step up.' : '.'}</p>
                 <button className="btn-gold mt-5" disabled={!firstAvailable} onClick={() => report(dispatch({ type: 'select_player', playerId: firstAvailable.id }))}>
                   <PlayCircle size={17} /> Select next available
@@ -204,8 +204,8 @@ export default function LiveAuction() {
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex items-start justify-between gap-4">
                     <div className="min-w-0">
-                      <div className="text-xs font-extrabold uppercase tracking-[0.2em] text-gold">{POSITION_LABEL[player.position]}</div>
-                      <h2 className="mt-1.5 truncate text-4xl font-extrabold leading-none tracking-tight">{player.name}</h2>
+                      <div className="text-xs font-bold uppercase tracking-[0.2em] text-gold">{POSITION_LABEL[player.position]}</div>
+                      <h2 className="mt-1.5 truncate text-4xl font-bold leading-none tracking-tight">{player.name}</h2>
                       <div className="mt-2.5 text-sm font-semibold text-muted">Base price <b className="text-white">{money(player.basePrice)}</b></div>
                     </div>
                     {phase === PHASE.BIDDING && <TimerRing seconds={cd.seconds} fraction={cd.fraction} active={cd.running} size="6.5rem" />}
@@ -214,15 +214,15 @@ export default function LiveAuction() {
                   <div className="mt-auto grid grid-cols-2 gap-4 pt-6">
                     <div className="rounded-2xl bg-bg/60 p-5">
                       <div className="label">Current highest bid</div>
-                      <motion.div key={currentBidAmount(live)} initial={{ scale: 0.9, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} className="mt-2 text-5xl font-extrabold leading-none tracking-tight text-gold">
+                      <motion.div key={currentBidAmount(live)} initial={{ scale: 0.9, opacity: 0.4 }} animate={{ scale: 1, opacity: 1 }} className="mt-2 text-5xl font-bold leading-none tracking-tight text-gold">
                         {top ? money(top.amount) : '—'}
                       </motion.div>
-                      <div className="mt-2 text-xs font-semibold text-muted">{live.bids.length} bid{live.bids.length === 1 ? '' : 's'}{cd.expired && phase === PHASE.BIDDING && <span className="ml-2 font-extrabold text-unsold">· TIME UP</span>}{live.timer.status === 'paused' && <span className="ml-2 font-extrabold text-royal">· PAUSED</span>}</div>
+                      <div className="mt-2 text-xs font-semibold text-muted">{live.bids.length} bid{live.bids.length === 1 ? '' : 's'}{cd.expired && phase === PHASE.BIDDING && <span className="ml-2 font-bold text-unsold">· TIME UP</span>}{live.timer.status === 'paused' && <span className="ml-2 font-bold text-royal">· PAUSED</span>}</div>
                     </div>
                     <div className="rounded-2xl bg-bg/60 p-5">
                       <div className="label">Leading team</div>
                       <div className="mt-3 flex items-center gap-3.5">
-                        {leader ? <><TeamLogo team={leader} className="h-14 w-14" /><div className="min-w-0"><div className="line-clamp-2 text-xl font-extrabold leading-tight">{leader.name}</div><div className="text-xs font-semibold text-muted">{money(stats[leader.id].remaining)} left · {stats[leader.id].count}/{stats[leader.id].maxSquad} players</div></div></> : <span className="text-2xl font-extrabold text-muted">—</span>}
+                        {leader ? <><TeamLogo team={leader} className="h-14 w-14" /><div className="min-w-0"><div className="line-clamp-2 text-xl font-bold leading-tight">{leader.name}</div><div className="text-xs font-semibold text-muted">{money(stats[leader.id].remaining)} left · {stats[leader.id].count}/{stats[leader.id].maxSquad} players</div></div></> : <span className="text-2xl font-bold text-muted">—</span>}
                       </div>
                     </div>
                   </div>
@@ -253,7 +253,7 @@ export default function LiveAuction() {
 
         <div className="grid grid-cols-2 gap-4">
           <div className="panel p-5">
-            <h3 className="mb-1 text-sm font-extrabold">This player's bids</h3>
+            <h3 className="mb-1 text-sm font-bold">This player's bids</h3>
             {live.bids.length === 0 ? <p className="py-6 text-center text-sm text-muted">No bids yet.</p> : (
               <ul className="divide-y divide-white/[0.05]">
                 {[...live.bids].reverse().map((b, i) => {
@@ -262,7 +262,7 @@ export default function LiveAuction() {
                     <li key={b.ts + b.teamId} className="flex items-center gap-3 py-2.5">
                       <TeamLogo team={t} className="h-7 w-7" />
                       <span className="flex-1 text-sm font-bold">{t?.name}</span>
-                      <span className={`text-sm font-extrabold ${i === 0 ? 'text-gold' : 'text-muted'}`}>{money(b.amount)}</span>
+                      <span className={`text-sm font-bold ${i === 0 ? 'text-gold' : 'text-muted'}`}>{money(b.amount)}</span>
                     </li>
                   );
                 })}
@@ -270,7 +270,7 @@ export default function LiveAuction() {
             )}
           </div>
           <div className="panel p-5">
-            <h3 className="mb-1 text-sm font-extrabold">Auction history</h3>
+            <h3 className="mb-1 text-sm font-bold">Auction history</h3>
             <ActivityList history={state.auction.history} limit={7} />
           </div>
         </div>
@@ -286,12 +286,12 @@ export default function LiveAuction() {
           <div className="rounded-2xl bg-bg/60 p-5 text-center">
             <TeamLogo team={leader} className="mx-auto h-16 w-16" />
             <div className="mt-3 text-xs font-bold uppercase tracking-wider text-muted">Winning team</div>
-            <div className="text-2xl font-extrabold">{leader.name}</div>
+            <div className="text-2xl font-bold">{leader.name}</div>
             <div className="mt-3 text-sm text-muted">{player.name} for</div>
-            <div className="text-4xl font-extrabold text-gold">{money(top.amount)}</div>
+            <div className="text-4xl font-bold text-gold">{money(top.amount)}</div>
             <div className="mt-4 grid grid-cols-2 gap-2 text-left text-xs font-semibold text-muted">
-              <div className="rounded-lg bg-white/[0.04] p-2.5">Budget after<div className="mt-0.5 text-sm font-extrabold text-white">{money(afterStats.remaining - top.amount)}</div></div>
-              <div className="rounded-lg bg-white/[0.04] p-2.5">Squad after<div className="mt-0.5 text-sm font-extrabold text-white">{afterStats.count + 1}/{afterStats.maxSquad}</div></div>
+              <div className="rounded-lg bg-white/[0.04] p-2.5">Budget after<div className="mt-0.5 text-sm font-bold text-white">{money(afterStats.remaining - top.amount)}</div></div>
+              <div className="rounded-lg bg-white/[0.04] p-2.5">Squad after<div className="mt-0.5 text-sm font-bold text-white">{afterStats.count + 1}/{afterStats.maxSquad}</div></div>
             </div>
           </div>
         )}

@@ -24,7 +24,7 @@ function PlayerForm({ player, onClose }) {
   };
   const save = () => report(dispatch({ type: 'save_player', player: f }), player ? 'Player updated' : 'Player added') && onClose();
 
-  const preview = { ...f, name: f.name || 'Player name', basePrice: Number(f.basePrice) || 0, photo: f.photo || 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#172338"/></svg>') };
+  const preview = { ...f, name: f.name || 'Player name', basePrice: Number(f.basePrice) || 0, photo: f.photo || 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#202020"/></svg>') };
 
   return (
     <Modal
@@ -45,7 +45,7 @@ function PlayerForm({ player, onClose }) {
             <div className="grid grid-cols-4 gap-2">
               {POSITIONS.map((p) => (
                 <button key={p} type="button" onClick={() => setF((s) => ({ ...s, position: p }))}
-                  className={`rounded-xl border py-2.5 text-sm font-extrabold transition ${f.position === p ? 'border-gold bg-gold text-bg' : 'border-white/10 text-muted hover:bg-white/[0.05] hover:text-white'}`}>{p}</button>
+                  className={`rounded-xl border py-2.5 text-sm font-bold transition ${f.position === p ? 'border-gold bg-gold text-bg' : 'border-white/10 text-muted hover:bg-white/[0.05] hover:text-white'}`}>{p}</button>
               ))}
             </div>
             <span className="mt-1.5 block text-xs text-muted">{POSITION_LABEL[f.position]}</span>
@@ -160,7 +160,7 @@ export default function Players() {
         </div>
         <div className="flex gap-1.5 rounded-xl bg-surface p-1">
           {['ALL', ...POSITIONS].map((p) => (
-            <button key={p} onClick={() => setPos(p)} className={`rounded-lg px-3.5 py-2 text-xs font-extrabold transition ${pos === p ? 'bg-gold text-bg' : 'text-muted hover:text-white'}`}>{p === 'ALL' ? 'All' : p}</button>
+            <button key={p} onClick={() => setPos(p)} className={`rounded-lg px-3.5 py-2 text-xs font-bold transition ${pos === p ? 'bg-gold text-bg' : 'text-muted hover:text-white'}`}>{p === 'ALL' ? 'All' : p}</button>
           ))}
         </div>
         <select className="input !w-40" value={status} onChange={(e) => setStatus(e.target.value)}>

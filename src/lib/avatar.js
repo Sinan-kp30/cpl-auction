@@ -5,8 +5,8 @@ const svgUri = (svg) => `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 
 const SKINS = ['#E0AC84', '#C98E64', '#A8704C', '#8A5A3C', '#D9A27A', '#B87E56'];
 const KITS = [
-  ['#D6A94F', '#111A2B'],
-  ['#2878E8', '#EAF1FF'],
+  ['#3B82F6', '#93C5FD'],
+  ['#2563EB', '#EAF1FF'],
   ['#E34B4B', '#FFFFFF'],
   ['#20C77A', '#0B2B1D'],
   ['#8B5CF6', '#F3EEFF'],
@@ -32,18 +32,18 @@ export function makeAvatar(name = '', position = 'MID') {
 <path d="M92 160c-4-52 30-78 62-78 36 0 62 26 56 78-12-26-30-38-58-38s-48 12-60 38z" fill="${hair}"/>
 <circle cx="128" cy="172" r="5" fill="#1B1410"/><circle cx="172" cy="172" r="5" fill="#1B1410"/>
 <path d="M134 202q16 12 32 0" fill="none" stroke="#1B1410" stroke-width="5" stroke-linecap="round"/>
-<text x="150" y="362" text-anchor="middle" font-family="Arial" font-weight="800" font-size="30" fill="${trim}" opacity=".9">${initials}</text>
+<text x="150" y="362" text-anchor="middle" font-family="Arial" font-weight="700" font-size="30" fill="${trim}" opacity=".9">${initials}</text>
 </svg>`);
 }
 
-const LOGO_COLORS = ['#D6A94F', '#2878E8', '#E34B4B', '#20C77A', '#8B5CF6', '#F97316', '#14B8A6', '#EC4899'];
+const LOGO_COLORS = ['#3B82F6', '#2563EB', '#E34B4B', '#20C77A', '#8B5CF6', '#F97316', '#14B8A6', '#EC4899'];
 export const teamColor = (i) => LOGO_COLORS[i % LOGO_COLORS.length];
 
 /** Shield crest with team initials, used until a logo is uploaded. */
-export function makeLogo(code = 'TBD', color = '#D6A94F') {
+export function makeLogo(code = 'TBD', color = '#3B82F6') {
   return svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140">
 <path d="M60 4 112 22v50c0 32-22 54-52 64C30 126 8 104 8 72V22z" fill="${color}"/>
 <path d="M60 12 104 27v45c0 27-18 46-44 55C34 118 16 99 16 72V27z" fill="#0B1220"/>
-<text x="60" y="84" text-anchor="middle" font-family="Arial Black,Arial" font-weight="900" font-size="${code.length > 2 ? 36 : 44}" fill="${color}">${code}</text>
+<text x="60" y="84" text-anchor="middle" font-family="Arial Black,Arial" font-weight="700" font-size="${code.length > 2 ? 36 : 44}" fill="${color}">${code}</text>
 </svg>`);
 }
